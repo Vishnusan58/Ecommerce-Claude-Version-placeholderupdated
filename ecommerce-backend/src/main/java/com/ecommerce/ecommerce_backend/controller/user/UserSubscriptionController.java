@@ -2,6 +2,7 @@ package com.ecommerce.ecommerce_backend.controller.user;
 
 import com.ecommerce.ecommerce_backend.dto.subscription.SubscribePremiumDTO;
 import com.ecommerce.ecommerce_backend.dto.subscription.SubscriptionResponseDTO;
+import com.ecommerce.ecommerce_backend.enums.SubscriptionPlan;
 import com.ecommerce.ecommerce_backend.model.PremiumSubscription;
 import com.ecommerce.ecommerce_backend.model.User;
 import com.ecommerce.ecommerce_backend.service.auth.AuthService;
@@ -29,7 +30,8 @@ public class UserSubscriptionController {
             @RequestBody SubscribePremiumDTO dto
     ) {
         User user = authService.getUserById(userId);
-        PremiumSubscription subscription = premiumSubscriptionService.subscribe(user, dto.getPlanType());
+        SubscriptionPlan planType = dto.getPlanType() != null ? dto.getPlanType() : SubscriptionPlan.MONTHLY;
+        PremiumSubscription subscription = premiumSubscriptionService.subscribe(user, planType);
 
         SubscriptionResponseDTO response = new SubscriptionResponseDTO();
         response.setSubscriptionId(subscription.getId());

@@ -18,7 +18,7 @@
       <div class="compare-row header-row">
         <div class="compare-label"></div>
         <div class="compare-cell">
-          <img [src]="product1.imageUrl" [alt]="product1.name" (click)="viewProduct(getProductId(product1))">
+          <img [src]="product1.imageUrl" [alt]="product1.name" (click)="viewProduct(getProductId(product1))" appImageFallback>
           <h3 (click)="viewProduct(getProductId(product1))">{{ product1.name }}</h3>
           <button mat-raised-button color="primary" (click)="addToCart(product1)" [disabled]="getProductStock(product1) === 0">
             <mat-icon>add_shopping_cart</mat-icon>
@@ -26,7 +26,7 @@
           </button>
         </div>
         <div class="compare-cell">
-          <img [src]="product2.imageUrl" [alt]="product2.name" (click)="viewProduct(getProductId(product2))">
+          <img [src]="product2.imageUrl" [alt]="product2.name" (click)="viewProduct(getProductId(product2))" appImageFallback>
           <h3 (click)="viewProduct(getProductId(product2))">{{ product2.name }}</h3>
           <button mat-raised-button color="primary" (click)="addToCart(product2)" [disabled]="getProductStock(product2) === 0">
             <mat-icon>add_shopping_cart</mat-icon>

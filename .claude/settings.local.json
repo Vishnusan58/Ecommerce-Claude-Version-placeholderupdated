@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(ng version:*)",
-      "Bash(ng add:*)"
+      "Bash(ng add:*)",
+      "Bash(wc:*)",
+      "Bash(git add:*)"
     ]
   }
 }

@@ -25,7 +25,7 @@
         @for (item of cart.items; track getItemId(item)) {
           <mat-card class="cart-item">
             <div class="item-image" (click)="viewProduct(getProductId(item))">
-              <img [src]="getItemImage(item)" [alt]="getItemName(item)">
+              <img [src]="getItemImage(item)" [alt]="getItemName(item)" appImageFallback>
             </div>
 
             <div class="item-details">

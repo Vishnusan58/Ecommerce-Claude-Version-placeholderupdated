@@ -16,12 +16,12 @@
           @if (discountPercent > 0) {
             <div class="discount-badge">-{{ discountPercent }}%</div>
           }
-          <img [src]="selectedImage" [alt]="product.name">
+          <img [src]="selectedImage" [alt]="product.name" appImageFallback>
         </div>
         @if (allImages.length > 1) {
           <div class="thumbnail-list">
             @for (img of allImages; track img) {
-              <img [src]="img" [alt]="product.name" (click)="selectImage(img)" [class.selected]="img === selectedImage">
+              <img [src]="img" [alt]="product.name" (click)="selectImage(img)" [class.selected]="img === selectedImage" appImageFallback>
             }
           </div>
         }

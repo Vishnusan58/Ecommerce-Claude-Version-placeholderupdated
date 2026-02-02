@@ -98,7 +98,7 @@
               <div class="discount-badge">-{{ getDiscountPercent(product) }}%</div>
             }
 
-            <img mat-card-image [src]="product.imageUrl" [alt]="product.name" class="product-image">
+            <img mat-card-image [src]="product.imageUrl" [alt]="product.name" class="product-image" appImageFallback>
 
             <mat-card-content>
               <p class="product-category">{{ getProductCategory(product) }}</p>

@@ -13,6 +13,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { Cart, CartItem } from '../../models/cart.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-cart',
@@ -28,7 +29,8 @@ import { Cart, CartItem } from '../../models/cart.model';
     MatSnackBarModule,
     MatFormFieldModule,
     MatInputModule,
-    MatDividerModule
+    MatDividerModule,
+    ImageFallbackDirective
   ],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css'

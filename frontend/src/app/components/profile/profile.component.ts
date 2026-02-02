@@ -17,6 +17,7 @@ import { AuthService } from '../../services/auth.service';
 import { ProductService } from '../../services/product.service';
 import { User } from '../../models/user.model';
 import { Product } from '../../models/product.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-profile',
@@ -33,7 +34,8 @@ import { Product } from '../../models/product.model';
     MatProgressSpinnerModule,
     MatSnackBarModule,
     MatDividerModule,
-    MatChipsModule
+    MatChipsModule,
+    ImageFallbackDirective
   ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'

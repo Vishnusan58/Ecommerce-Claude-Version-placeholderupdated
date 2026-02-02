@@ -10,6 +10,7 @@ import { WishlistService } from '../../services/wishlist.service';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { Product } from '../../models/product.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-wishlist',
@@ -21,7 +22,8 @@ import { Product } from '../../models/product.model';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    ImageFallbackDirective
   ],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css'

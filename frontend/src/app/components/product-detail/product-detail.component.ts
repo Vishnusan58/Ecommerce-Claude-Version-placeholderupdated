@@ -17,6 +17,7 @@ import { WishlistService } from '../../services/wishlist.service';
 import { AuthService } from '../../services/auth.service';
 import { Product } from '../../models/product.model';
 import { ReviewsComponent } from '../reviews/reviews.component';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-product-detail',
@@ -33,7 +34,8 @@ import { ReviewsComponent } from '../reviews/reviews.component';
     MatTabsModule,
     MatFormFieldModule,
     MatInputModule,
-    ReviewsComponent
+    ReviewsComponent,
+    ImageFallbackDirective
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'

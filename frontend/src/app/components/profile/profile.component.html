@@ -54,7 +54,7 @@
             <div class="recently-viewed-preview">
               @for (product of recentlyViewed.slice(0, 4); track getProductId(product)) {
                 <div class="recently-viewed-item" (click)="viewProduct(getProductId(product))">
-                  <img [src]="product.imageUrl" [alt]="product.name">
+                  <img [src]="product.imageUrl" [alt]="product.name" appImageFallback>
                   <span class="item-name">{{ product.name }}</span>
                 </div>
               }
@@ -160,7 +160,7 @@
               <div class="recently-viewed-grid">
                 @for (product of recentlyViewed; track getProductId(product)) {
                   <mat-card class="product-mini-card" (click)="viewProduct(getProductId(product))">
-                    <img [src]="product.imageUrl" [alt]="product.name">
+                    <img [src]="product.imageUrl" [alt]="product.name" appImageFallback>
                     <div class="product-info">
                       <h4>{{ product.name }}</h4>
                       <p class="price">₹{{ product.price | number }}</p>

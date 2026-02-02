@@ -20,6 +20,7 @@ import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
 import { AuthService } from '../../services/auth.service';
 import { Product, Category, ProductFilter } from '../../models/product.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-product-list',
@@ -38,7 +39,8 @@ import { Product, Category, ProductFilter } from '../../models/product.model';
     MatSnackBarModule,
     MatChipsModule,
     MatSliderModule,
-    MatTooltipModule
+    MatTooltipModule,
+    ImageFallbackDirective
   ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css'

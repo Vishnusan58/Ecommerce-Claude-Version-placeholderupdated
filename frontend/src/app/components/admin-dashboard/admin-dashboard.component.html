@@ -431,7 +431,7 @@
               <mat-card class="product-card">
                 <div class="product-image">
                   @if (product.imageUrl) {
-                    <img [src]="product.imageUrl" [alt]="product.name">
+                    <img [src]="product.imageUrl" [alt]="product.name" appImageFallback>
                   } @else {
                     <mat-icon class="placeholder-icon">image</mat-icon>
                   }

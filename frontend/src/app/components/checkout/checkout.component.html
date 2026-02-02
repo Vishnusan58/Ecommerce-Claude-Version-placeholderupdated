@@ -197,7 +197,7 @@
           <div class="summary-items">
             @for (item of cart.items; track getItemId(item)) {
               <div class="summary-item">
-                <img [src]="getItemImage(item)" [alt]="getItemName(item)">
+                <img [src]="getItemImage(item)" [alt]="getItemName(item)" appImageFallback>
                 <div>
                   <p class="item-name">{{ getItemName(item) }}</p>
                   <p class="item-qty">Qty: {{ item.quantity }}</p>

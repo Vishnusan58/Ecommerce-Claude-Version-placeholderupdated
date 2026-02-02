@@ -14,6 +14,7 @@ import { OrderService } from '../../services/order.service';
 import { AuthService } from '../../services/auth.service';
 import { Order, OrderStatus, OrderItem } from '../../models/order.model';
 import { Product } from '../../models/product.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-order-detail',
@@ -29,7 +30,8 @@ import { Product } from '../../models/product.model';
     MatProgressSpinnerModule,
     MatSnackBarModule,
     MatDialogModule,
-    MatStepperModule
+    MatStepperModule,
+    ImageFallbackDirective
   ],
   templateUrl: './order-detail.component.html',
   styleUrl: './order-detail.component.css'

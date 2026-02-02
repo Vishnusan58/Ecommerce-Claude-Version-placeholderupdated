@@ -18,6 +18,7 @@ import { SellerService, SellerStats } from '../../services/seller.service';
 import { Product } from '../../models/product.model';
 import { Order, OrderStatus } from '../../models/order.model';
 import { AddProductComponent } from '../add-product/add-product.component';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-seller-dashboard',
@@ -37,7 +38,8 @@ import { AddProductComponent } from '../add-product/add-product.component';
     MatSnackBarModule,
     MatDialogModule,
     MatTooltipModule,
-    AddProductComponent
+    AddProductComponent,
+    ImageFallbackDirective
   ],
   templateUrl: './seller-dashboard.component.html',
   styleUrl: './seller-dashboard.component.css'

@@ -78,7 +78,7 @@
             @for (product of products; track getProductId(product)) {
               <div class="product-card">
                 <div class="product-image">
-                  <img [src]="product.imageUrl" [alt]="product.name">
+                  <img [src]="product.imageUrl" [alt]="product.name" appImageFallback>
                   @if (product.premiumEarlyAccess) {
                     <span class="premium-badge">Premium</span>
                   }

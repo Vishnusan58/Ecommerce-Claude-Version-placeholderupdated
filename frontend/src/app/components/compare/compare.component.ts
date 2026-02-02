@@ -11,6 +11,7 @@ import { ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { Product } from '../../models/product.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-compare',
@@ -23,7 +24,8 @@ import { Product } from '../../models/product.model';
     MatIconModule,
     MatProgressSpinnerModule,
     MatSnackBarModule,
-    MatTableModule
+    MatTableModule,
+    ImageFallbackDirective
   ],
   templateUrl: './compare.component.html',
   styleUrl: './compare.component.css'

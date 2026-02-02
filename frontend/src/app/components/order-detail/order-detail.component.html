@@ -58,7 +58,7 @@
         <mat-card-content>
           @for (item of order.items; track item.id) {
             <div class="order-item" (click)="viewProduct(getProductId(item.product))">
-              <img [src]="item.product?.imageUrl" [alt]="item.product?.name">
+              <img [src]="item.product?.imageUrl" [alt]="item.product?.name" appImageFallback>
               <div class="item-info">
                 <h4>{{ item.product?.name }}</h4>
                 <p>{{ item.product?.brand }}</p>

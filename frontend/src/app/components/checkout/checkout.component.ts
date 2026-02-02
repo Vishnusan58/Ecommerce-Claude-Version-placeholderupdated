@@ -18,6 +18,7 @@ import { OrderService } from '../../services/order.service';
 import { AuthService } from '../../services/auth.service';
 import { Cart, CartItem } from '../../models/cart.model';
 import { CreateOrderRequest, PaymentMethod } from '../../models/order.model';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-checkout',
@@ -35,7 +36,8 @@ import { CreateOrderRequest, PaymentMethod } from '../../models/order.model';
     MatStepperModule,
     MatProgressSpinnerModule,
     MatSnackBarModule,
-    MatDividerModule
+    MatDividerModule,
+    ImageFallbackDirective
   ],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css'

@@ -20,6 +20,7 @@ import { User } from '../../models/user.model';
 import { Coupon } from '../../models/coupon.model';
 import { Category, Product } from '../../models/product.model';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -42,7 +43,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatSnackBarModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatTooltipModule
+    MatTooltipModule,
+    ImageFallbackDirective
   ],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.css'
