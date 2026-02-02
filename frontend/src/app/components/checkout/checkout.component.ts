@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,8 +16,10 @@ import { MatDividerModule } from '@angular/material/divider';
 import { CartService } from '../../services/cart.service';
 import { OrderService } from '../../services/order.service';
 import { AuthService } from '../../services/auth.service';
+import { CouponService, CouponResponse } from '../../services/coupon.service';
 import { Cart, CartItem } from '../../models/cart.model';
 import { CreateOrderRequest, PaymentMethod } from '../../models/order.model';
+import { Coupon } from '../../models/coupon.model';
 import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 
 @Component({
@@ -26,6 +28,7 @@ import { ImageFallbackDirective } from '../../directives/image-fallback.directiv
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    FormsModule,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
@@ -50,11 +53,19 @@ export class CheckoutComponent implements OnInit {
   addressForm: FormGroup;
   paymentForm: FormGroup;
 
+  // Coupon related
+  availableCoupons: Coupon[] = [];
+  appliedCoupon: CouponResponse | null = null;
+  couponCode = '';
+  isApplyingCoupon = false;
+  couponError = '';
+
   constructor(
     private fb: FormBuilder,
     private cartService: CartService,
     private orderService: OrderService,
     private authService: AuthService,
+    private couponService: CouponService,
     private router: Router,
     private snackBar: MatSnackBar
   ) {
@@ -84,6 +95,7 @@ export class CheckoutComponent implements OnInit {
       return;
     }
     this.loadCart();
+    this.loadAvailableCoupons();
   }
 
   loadCart(): void {
@@ -104,6 +116,63 @@ export class CheckoutComponent implements OnInit {
         this.router.navigate(['/cart']);
       }
     });
+  }
+
+  loadAvailableCoupons(): void {
+    this.couponService.getAvailableCoupons().subscribe({
+      next: (coupons) => {
+        this.availableCoupons = coupons;
+      },
+      error: () => {
+        // Silently fail - coupons are optional
+      }
+    });
+  }
+
+  applyCoupon(code?: string): void {
+    const couponToApply = code || this.couponCode;
+    if (!couponToApply || !couponToApply.trim()) {
+      this.couponError = 'Please enter a coupon code';
+      return;
+    }
+
+    this.isApplyingCoupon = true;
+    this.couponError = '';
+
+    const orderAmount = this.getCartSubtotal();
+    this.couponService.applyCoupon(couponToApply, orderAmount).subscribe({
+      next: (response) => {
+        this.isApplyingCoupon = false;
+        if (response.applied) {
+          this.appliedCoupon = response;
+          this.couponCode = '';
+          this.snackBar.open(`Coupon applied! You save ₹${response.discountAmount}`, 'Close', { duration: 3000 });
+        } else {
+          this.couponError = 'Invalid or expired coupon code';
+        }
+      },
+      error: () => {
+        this.isApplyingCoupon = false;
+        this.couponError = 'Failed to apply coupon';
+      }
+    });
+  }
+
+  removeCoupon(): void {
+    this.appliedCoupon = null;
+    this.couponCode = '';
+    this.couponError = '';
+  }
+
+  getCouponDescription(coupon: Coupon): string {
+    if (coupon.discountType === 'PERCENTAGE') {
+      let desc = `${coupon.discountValue}% off`;
+      if (coupon.maxDiscount) {
+        desc += ` (up to ₹${coupon.maxDiscount})`;
+      }
+      return desc;
+    }
+    return `₹${coupon.discountValue} off`;
   }
 
   onPaymentMethodChange(): void {
@@ -143,7 +212,7 @@ export class CheckoutComponent implements OnInit {
     const orderData: CreateOrderRequest = {
       shippingAddress: this.addressForm.value,
       paymentMethod: this.paymentForm.get('paymentMethod')?.value as PaymentMethod,
-      couponCode: this.cart?.appliedCoupon
+      couponCode: this.appliedCoupon?.code || this.cart?.appliedCoupon
     };
 
     const paymentMethod = this.paymentForm.get('paymentMethod')?.value;
@@ -206,10 +275,17 @@ export class CheckoutComponent implements OnInit {
   }
 
   getCartDiscount(): number {
+    if (this.appliedCoupon?.applied) {
+      return this.appliedCoupon.discountAmount;
+    }
     return this.cart?.discount ?? this.cart?.discountAmount ?? 0;
   }
 
   getCartTotal(): number {
-    return this.cart?.total ?? this.cart?.finalAmount ?? 0;
+    const subtotal = this.getCartSubtotal();
+    const tax = this.getCartTax();
+    const delivery = this.getCartDeliveryFee();
+    const discount = this.getCartDiscount();
+    return subtotal + tax + delivery - discount;
   }
 }

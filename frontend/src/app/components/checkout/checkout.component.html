@@ -209,6 +209,57 @@
 
           <mat-divider></mat-divider>
 
+          <!-- Coupon Section -->
+          <div class="coupon-section">
+            @if (!appliedCoupon) {
+              <div class="coupon-input">
+                <mat-form-field appearance="outline" class="coupon-field">
+                  <mat-label>Coupon Code</mat-label>
+                  <input matInput [(ngModel)]="couponCode" placeholder="Enter code">
+                </mat-form-field>
+                <button mat-stroked-button color="primary" (click)="applyCoupon()" [disabled]="isApplyingCoupon">
+                  @if (isApplyingCoupon) {
+                    <mat-spinner diameter="18"></mat-spinner>
+                  } @else {
+                    Apply
+                  }
+                </button>
+              </div>
+              @if (couponError) {
+                <p class="coupon-error">{{ couponError }}</p>
+              }
+              @if (availableCoupons.length > 0) {
+                <div class="available-coupons">
+                  <p class="coupons-title">Available Coupons:</p>
+                  @for (coupon of availableCoupons; track coupon.id) {
+                    <div class="coupon-item" (click)="applyCoupon(coupon.code)">
+                      <div class="coupon-code">{{ coupon.code }}</div>
+                      <div class="coupon-desc">{{ getCouponDescription(coupon) }}</div>
+                      @if (coupon.minOrderValue > 0) {
+                        <div class="coupon-min">Min. order: ₹{{ coupon.minOrderValue | number }}</div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            } @else {
+              <div class="applied-coupon">
+                <div class="coupon-applied-info">
+                  <mat-icon color="primary">check_circle</mat-icon>
+                  <div>
+                    <strong>{{ appliedCoupon.code }}</strong>
+                    <p>You save ₹{{ appliedCoupon.discountAmount | number }}</p>
+                  </div>
+                </div>
+                <button mat-icon-button (click)="removeCoupon()">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+
+          <mat-divider></mat-divider>
+
           <div class="summary-row">
             <span>Subtotal</span>
             <span>₹{{ getCartSubtotal() | number }}</span>
@@ -221,7 +272,7 @@
             <span>Delivery</span>
             <span>{{ getCartDeliveryFee() === 0 ? 'FREE' : '₹' + (getCartDeliveryFee() | number) }}</span>
           </div>
-          @if (getCartDiscount() > 0) {
+          @if (getCartDiscount() > 0 || appliedCoupon?.applied) {
             <div class="summary-row discount">
               <span>Discount</span>
               <span>-₹{{ getCartDiscount() | number }}</span>
