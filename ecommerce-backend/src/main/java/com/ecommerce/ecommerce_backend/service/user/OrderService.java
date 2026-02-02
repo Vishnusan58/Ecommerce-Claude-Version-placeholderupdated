@@ -19,19 +19,25 @@ public class OrderService {
     private final CartRepository cartRepository;
     private final PremiumSubscriptionRepository premiumSubscriptionRepository;
     private final ProductRepository productRepository;
+    private final CouponRepository couponRepository;
+    private final CouponService couponService;
 
     public OrderService(OrderRepository orderRepository,
                         OrderItemRepository orderItemRepository,
                         CartItemRepository cartItemRepository,
                         CartRepository cartRepository,
                         PremiumSubscriptionRepository premiumSubscriptionRepository,
-                        ProductRepository productRepository) {
+                        ProductRepository productRepository,
+                        CouponRepository couponRepository,
+                        CouponService couponService) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.cartItemRepository = cartItemRepository;
         this.cartRepository = cartRepository;
         this.premiumSubscriptionRepository = premiumSubscriptionRepository;
         this.productRepository = productRepository;
+        this.couponRepository = couponRepository;
+        this.couponService = couponService;
     }
 
     // Original method signature for backward compatibility
@@ -103,8 +109,25 @@ public class OrderService {
         // 8️⃣ Apply coupon discount if provided
         double discount = 0;
         if (couponCode != null && !couponCode.trim().isEmpty()) {
-            // TODO: Implement coupon validation and discount calculation
-            // For now, just log it
+            Coupon coupon = couponRepository.findByCode(couponCode).orElse(null);
+
+            if (coupon != null) {
+                LocalDateTime now = LocalDateTime.now();
+                boolean isValid = coupon.isActive()
+                        && (coupon.getValidFrom() == null || !now.isBefore(coupon.getValidFrom()))
+                        && (coupon.getValidUntil() == null || !now.isAfter(coupon.getValidUntil()))
+                        && (coupon.getUsageLimit() <= 0 || coupon.getUsedCount() < coupon.getUsageLimit())
+                        && totalAmount >= coupon.getMinOrderValue();
+
+                if (isValid) {
+                    discount = couponService.calculateDiscount(coupon, totalAmount);
+                    order.setDiscountAmount(discount);
+
+                    // Increment usage count
+                    coupon.setUsedCount(coupon.getUsedCount() + 1);
+                    couponRepository.save(coupon);
+                }
+            }
         }
 
         // 9️⃣ Final amount
